@@ -1,4 +1,4 @@
-import type { RateLimitResult } from "../src/types.js";
+import type { RateLimitResult } from "./types.js";
 import type {
   CheckOutcome,
   MiddlewareOptions,

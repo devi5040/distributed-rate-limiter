@@ -1,4 +1,4 @@
-export { check, buildHeaders } from "../middleware/middleware-core.js";
+export { check, buildHeaders } from "./middleware-core.js";
 export type {
   MiddlewareOptions,
   RequestContext,

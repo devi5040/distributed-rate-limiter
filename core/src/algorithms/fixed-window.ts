@@ -1,6 +1,5 @@
 import type { Redis } from "ioredis";
 import type {
-  LuaFixedWindowResponse,
   RateLimiter,
   RateLimiterOptions,
   RateLimitResult,
@@ -19,12 +18,12 @@ export class FixedWindowLimiter implements RateLimiter {
 
   async consume(key: string, cost = 1): Promise<RateLimitResult> {
     const redisKey = `ratelimit:fixed:${key}`;
-    const [allowed, remaining, ttl] = (await this.redis.fixedWindow(
+    const [allowed, remaining, ttl] = await this.redis.fixedWindow(
       redisKey,
       this.limit,
       this.windowSeconds,
       cost,
-    )) as LuaFixedWindowResponse;
+    );
 
     return {
       allowed: allowed === 1,

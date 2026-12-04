@@ -11,6 +11,7 @@ export default {
     ],
   },
   moduleNameMapper: {
+    "^@devi5040/rate-limiter-core$": "<rootDir>/core/src/index.ts",
     // Fixes mandatory .js extension imports inside TypeScript ESM
     "^(\\..*)\\.js$": "$1",
   },

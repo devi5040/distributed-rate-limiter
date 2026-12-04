@@ -2,8 +2,8 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./core",
-    "outDir": "./dist",
+    // "rootDir": "./core",
+    // "outDir": "./dist",
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
@@ -39,5 +39,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  "include":["core/src", "core/__tests__", "express/src", "express/__tests__"],
+  "exclude":["node_modules", "dist", "**/dist"]
 }

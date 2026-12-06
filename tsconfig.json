@@ -40,6 +40,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include":["core/src", "core/__tests__", "express/src", "express/__tests__"],
+  "include":["core/src", "core/__tests__", "express/src", "express/__tests__", "fastify/src", "fastify/__tests__"],
   "exclude":["node_modules", "dist", "**/dist"]
 }

@@ -8,6 +8,7 @@ export interface RateLimitResult {
 export interface RateLimiterOptions {
   limit: number;
   windowSeconds: number;
+  prefix?: string;
 }
 
 export interface RateLimiter {

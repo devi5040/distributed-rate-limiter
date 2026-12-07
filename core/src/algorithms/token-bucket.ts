@@ -5,29 +5,32 @@ export class TokenBucketLimiter implements RateLimiter {
   private redis: Redis;
   private capacity: number;
   private refillRate: number;
-  private windowSeconds: number;
 
   constructor(
     redis: Redis,
     capacity: number,
     refillRate: number,
-    windowSeconds: number,
+    private prefix = "ratelimit:token-bucket",
   ) {
     this.redis = redis;
     this.capacity = capacity;
     this.refillRate = refillRate;
-    this.windowSeconds = windowSeconds;
   }
 
   async consume(key: string, cost = 1): Promise<RateLimitResult> {
-    const redisKey = `ratelimit:token-bucket:${key}`;
+    if (cost > this.capacity) {
+      throw new RangeError(
+        `cost (${cost}) exceeds bucket capacity (${this.capacity})`,
+      );
+    }
+
+    const redisKey = `${this.prefix}:${key}`;
 
     const [allowed, remaining, ttl] = await this.redis.tokenBucket(
       redisKey,
       cost,
       this.capacity,
       this.refillRate,
-      this.windowSeconds,
     );
 
     return {

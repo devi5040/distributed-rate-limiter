@@ -12,6 +12,7 @@ export class LeakyBucket implements RateLimiter {
     capacity: number,
     leakRate: number,
     windowSeconds: number,
+    private prefix = "ratelimit:sliding-counter",
   ) {
     this.redis = redis;
     this.capacity = capacity;
@@ -20,8 +21,9 @@ export class LeakyBucket implements RateLimiter {
   }
 
   async consume(key: string, cost = 1): Promise<RateLimitResult> {
+    const redisKey = `${this.prefix}:${key}`;
     const [allowed, remaining, ttl] = await this.redis.leakyBucket(
-      key,
+      redisKey,
       this.leakRate,
       this.capacity,
       cost,

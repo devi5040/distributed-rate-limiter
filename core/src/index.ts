@@ -6,3 +6,7 @@ export type {
   RequestContext,
   CheckOutcome,
 } from "./types.js";
+export { TokenBucketLimiter } from "./algorithms/token-bucket.js";
+export { SlidingWindowCounter } from "./algorithms/sliding-window-counter.js";
+export { SlidingWindowLogLimiter } from "./algorithms/sliding-window-log.js";
+export { LeakyBucket } from "./algorithms/leaky-bucket.js";

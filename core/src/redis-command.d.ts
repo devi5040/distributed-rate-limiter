@@ -14,7 +14,6 @@ declare module "ioredis" {
       cost: number | string,
       capacity: number | string,
       refillRate: number | string,
-      windowSeconds: number | string,
     ): Promise<LuaResponse>;
     slidingWindowLog(
       key: string,

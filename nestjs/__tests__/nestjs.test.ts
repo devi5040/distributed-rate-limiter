@@ -109,6 +109,22 @@ describe("NestJS RateLimitGuard", () => {
     headers: Record<string, string>,
   ) => request(app.getHttpServer()).get(url).set(headers);
 
+  test("different prefixes never share a bucket", async () => {
+    const a = new FixedWindowLimiter(redis, {
+      limit: 1,
+      windowSeconds: 60,
+      prefix: "test:a",
+    });
+    const b = new FixedWindowLimiter(redis, {
+      limit: 1,
+      windowSeconds: 60,
+      prefix: "test:b",
+    });
+    const key = `k-${Math.random()}`;
+    expect((await a.consume(key)).allowed).toBe(true);
+    expect((await b.consume(key)).allowed).toBe(true); // would be false if they collided
+  });
+
   test("allows requests up to the limit, then returns 429", async () => {
     const app = await buildApp({ limit: 3 });
     const ip = uniqueIp();

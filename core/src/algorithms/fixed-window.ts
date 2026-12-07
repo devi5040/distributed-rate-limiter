@@ -9,15 +9,17 @@ export class FixedWindowLimiter implements RateLimiter {
   private redis: Redis;
   private limit: number;
   private windowSeconds: number;
+  private prefix: string;
 
   constructor(redis: Redis, options: RateLimiterOptions) {
     this.redis = redis;
     this.limit = options.limit;
     this.windowSeconds = options.windowSeconds;
+    this.prefix = options.prefix ?? "ratelimit:fixed";
   }
 
   async consume(key: string, cost = 1): Promise<RateLimitResult> {
-    const redisKey = `ratelimit:fixed:${key}`;
+    const redisKey = `${this.prefix}:${key}`;
     const [allowed, remaining, ttl] = await this.redis.fixedWindow(
       redisKey,
       this.limit,

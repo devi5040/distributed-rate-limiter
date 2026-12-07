@@ -10,7 +10,8 @@
   "workspaces": [
     "core",
     "express",
-    "fastify"
+    "fastify",
+    "nestjs"
   ],
   "repository": {
     "type": "git",
